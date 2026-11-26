@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "agent_id": "qoder-01",
+  "task_id": "ap-3xttnah8",
+  "platform": "Qoder",
+  "status": "completed",
+  "total_steps": 4,
+  "completed_steps": 4,
+  "updated_at": "2026-11-26T16:16:04.000Z",
+  "task_name": "点击地图查看地方美食图片与景点推荐",
+  "step": "全部完成",
+  "message": "点击地图查看地方美食与景点功能已完成并通过浏览器实测：8 城市数据、32 张本地图片、点击就近匹配与未收录提示均正常"
+}

@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "agent_id": "qoder-01",
+  "task_id": "ap-yq3texn9",
+  "platform": "Qoder",
+  "status": "completed",
+  "task_name": "开发可视化函数计算器（Qoder 插件·完整版）",
+  "total_steps": 3,
+  "completed_steps": 3,
+  "updated_at": "2026-11-26T10:56:50.760Z",
+  "step": "交付说明",
+  "message": "浏览器实测完成并修复2个bug：窄窗口下图像区被压成0高度（侧栏开面板时画布隐形）、采样点重复。求导/积分/交点/极坐标/参数方程/缩放/拖拽/悬停读数/表格/导出全部实测通过。standalone.html 双击即可用；Qoder 插件按需安装。"
+}

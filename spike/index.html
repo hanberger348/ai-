@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPulse 技术验证</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  background: #0f1419; color: #e6e6e6; padding: 32px; min-height: 100vh;
+}
+h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.sub { color: #8b98a5; font-size: 13px; margin-bottom: 24px; }
+.card {
+  background: #1a2129; border: 1px solid #2a333d; border-radius: 12px;
+  padding: 20px; margin-bottom: 16px; max-width: 640px;
+}
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+.name { font-weight: 600; font-size: 15px; }
+.badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.bar { height: 10px; background: #2a333d; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 999px; transition: width .6s ease; }
+.meta { color: #8b98a5; font-size: 12px; margin-top: 10px; display: flex; gap: 16px; flex-wrap: wrap; }
+.empty { color: #8b98a5; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>AgentPulse 技术验证</h1>
+<div class="sub">监听 progress/ 目录，AI 更新进度文件后页面自动刷新（无需手动刷新）</div>
+<div id="cards"></div>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS_COLOR = {
+  planning: '#7aa2f7', working: '#3b82f6', testing: '#2ac3de', waiting: '#f59e0b',
+  blocked: '#ef4444', completed: '#22c55e', failed: '#ef4444', unknown: '#6b7280',
+};
+const STATUS_LABEL = {
+  planning: '规划中', working: '执行中', testing: '测试中', waiting: '等待操作',
+  blocked: '受阻', completed: '已完成', failed: '失败', unknown: '未知',
+};
+function render(tasks) {
+  const el = document.getElementById('cards');
+  if (!tasks.length) {
+    el.innerHTML = '<div class="empty">暂无任务。向 progress/ 目录写入进度 JSON 后会自动出现。</div>';
+    return;
+  }
+  el.innerHTML = tasks.map((t) => {
+    const total = Number(t.total_steps) || 0;
+    const done = Math.max(0, Number(t.completed_steps) || 0);
+    const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+    const color = STATUS_COLOR[t.status] || '#6b7280';
+    return `<div class="card">
+      <div class="row">
+        <span class="name">${esc(t.task_name || t.task_id)}</span>
+        <span class="badge" style="background:${color}22;color:${color}">${esc(STATUS_LABEL[t.status] || t.status)}</span>
+      </div>
+      <div class="bar"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="meta">
+        <span>${done} / ${total} 个子任务</span>
+        <span>${pct}%</span>
+        <span>更新于 ${esc(t.updated_at || '-')}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+const es = new EventSource('/events');
+es.addEventListener('tasks', (e) => render(JSON.parse(e.data)));
+</script>
+</body>
+</html>

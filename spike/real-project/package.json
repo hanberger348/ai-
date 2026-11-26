@@ -1,0 +1,10 @@
+{
+  "name": "demo-agent",
+  "version": "0.1.0",
+  "description": "AgentPulse 阶段一真实接入测试项目：随机句子生成器 CLI",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "license": "MIT"
+}

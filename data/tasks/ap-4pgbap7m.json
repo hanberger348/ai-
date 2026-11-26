@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "agent_id": "qoder-01",
+  "task_id": "ap-4pgbap7m",
+  "platform": "Qoder",
+  "status": "completed",
+  "task_name": "输出 AgentPulse 参赛文稿完整修订版",
+  "total_steps": 4,
+  "completed_steps": 4,
+  "updated_at": "2026-11-26T16:12:00.000Z",
+  "step": "输出完整稿",
+  "message": "完整修订版已输出：新增一句话简介与方案对比表，第五节基于真实协议补写（状态机、子任务计数、时间戳、异常状态），全文精简重复表述；团队、赛道、体验地址、截图、技术栈仍为占位符，需用户自行填写。"
+}
